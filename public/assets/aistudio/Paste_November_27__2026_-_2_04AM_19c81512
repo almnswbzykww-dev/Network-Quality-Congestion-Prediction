@@ -1,0 +1,2729 @@
+# المشروع الكامل
+# Smart Network Quality Monitor & Congestion Predictor
+## نظام مراقبة جودة الشبكة والإنترنت والتنبؤ بالاختناق
+
+أريد منك بناء تطبيق سطح مكتب احترافي وفاخر جدًا باسم:
+
+**Smart Network Quality Monitor & Congestion Predictor**
+
+وبالعربية:
+
+**نظام مراقبة جودة الشبكة والإنترنت والتنبؤ بالاختناق**
+
+هذا المشروع مشروع أكاديمي جامعي، ولكن أريده أن يكون في نفس الوقت منتجًا احترافيًا حقيقيًا يمكن استخدامه من قبل أصحاب الشبكات، مزودي خدمة الإنترنت ISP، مسؤولي الشبكات، الشركات، المؤسسات، مراكز البيانات، الجامعات، المدارس، الفنادق، المقاهي، ومشغلي الشبكات الصغيرة والمتوسطة.
+
+الهدف ليس إنشاء واجهة تجريبية أو Dashboard شكلي، وإنما بناء نظام حقيقي يجمع البيانات ويحللها وينظفها ويكتشف المشاكل والشذوذ ويتنبأ بالاختناق ويقدم توصيات مبنية على البيانات.
+
+---
+
+# 1. أهم قاعدة في المشروع
+
+**لا تنشئ مشروعًا وهميًا أو Demo ثابتًا.**
+
+يجب أن تكون البيانات والنتائج والحسابات حقيقية قدر الإمكان.
+
+أي رقم يظهر للمستخدم يجب أن يكون ناتجًا من:
+
+- قياس حقيقي
+- بيانات محفوظة
+- حساب رياضي حقيقي
+- تحليل إحصائي حقيقي
+- نموذج Machine Learning حقيقي
+- نموذج Forecasting حقيقي
+
+يمكن استخدام بيانات Synthetic فقط عند عدم توفر بيانات حقيقية أو لأغراض الاختبار والتجربة، ويجب توضيح أنها Synthetic.
+
+لا تضع أرقامًا ثابتة مثل:
+
+24.8 Mbps
+
+42 ms
+
+22%
+
+إلا إذا كانت هذه القيم ناتجة فعليًا من البيانات أو القياسات.
+
+---
+
+# 2. شكل التطبيق العام
+
+أريد التطبيق كتطبيق Desktop حقيقي وليس Website عادي.
+
+الهيكل:
+
+Desktop Application
+│
+├── Main Application Shell
+│
+├── Local Backend Server
+│
+├── Database
+│
+├── Data Collection Engine
+│
+├── Data Processing Engine
+│
+├── Machine Learning Engine
+│
+├── Forecasting Engine
+│
+├── Visualization Engine
+│
+├── Reporting Engine
+│
+└── Notification / Alert Engine
+
+---
+
+# 3. التقنيات المطلوبة
+
+استخدم التقنيات التالية:
+
+## Frontend
+
+- React
+- TypeScript
+- Vite
+- HTML5
+- CSS3
+- Tailwind CSS أو CSS Modules
+- Lucide React للأيقونات
+- Plotly.js / react-plotly.js للرسومات التفاعلية
+
+## Desktop
+
+استخدم:
+
+**Electron**
+
+لتحويل المشروع إلى Desktop Application حقيقي.
+
+يجب أن يعمل التطبيق على Windows.
+
+اجعل التصميم مناسبًا لشاشات الكمبيوتر الكبيرة.
+
+---
+
+# 4. Backend
+
+استخدم:
+
+**Python 3**
+
+مع:
+
+**FastAPI**
+
+و:
+
+**Uvicorn**
+
+ويكون FastAPI هو Local Server الداخلي للتطبيق.
+
+الواجهة React تتواصل مع FastAPI باستخدام REST API.
+
+مثال:
+
+Frontend
+↓
+Electron
+↓
+React
+↓
+FastAPI
+↓
+Python Engines
+↓
+SQLite
+
+---
+
+# 5. قاعدة البيانات
+
+استخدم:
+
+**SQLite**
+
+لأن التطبيق يجب أن يعمل محليًا بدون الحاجة إلى Internet Server خارجي.
+
+أنشئ قاعدة بيانات منظمة وقابلة للتوسع.
+
+الجداول الأساسية:
+
+users
+
+network_profiles
+
+measurement_sessions
+
+network_measurements
+
+devices
+
+clients
+
+locations
+
+interfaces
+
+traffic_records
+
+cleaned_data
+
+anomalies
+
+forecasts
+
+alerts
+
+incidents
+
+recommendations
+
+reports
+
+settings
+
+audit_logs
+
+---
+
+# 6. اللغات
+
+واجهة التطبيق:
+
+**العربية RTL**
+
+مع استخدام الإنجليزية للمصطلحات التقنية عند الحاجة.
+
+مثال:
+
+سرعة التحميل
+Download Speed
+
+سرعة الرفع
+Upload Speed
+
+زمن الاستجابة
+Ping / Latency
+
+فقدان الحزم
+Packet Loss
+
+احتمالية الاختناق
+Congestion Probability
+
+اكتشاف الشذوذ
+Anomaly Detection
+
+التنبؤ
+Forecasting
+
+جميع الأرقام التي يدخلها أو يراها المستخدم يجب أن تكون:
+
+**English Digits**
+
+مثل:
+
+24.8
+
+42
+
+22%
+
+وليس:
+
+٢٤.٨
+
+٤٢
+
+٢٢٪
+
+---
+
+# 7. التصميم
+
+مهم جدًا:
+
+**استخدم الصورة المرفقة في هذه المحادثة كمرجع بصري أساسي للتصميم.**
+
+لا أريد تصميمًا مختلفًا.
+
+أريد الحفاظ على نفس:
+
+- توزيع العناصر
+- الألوان
+- شكل Sidebar
+- Header
+- Cards
+- Charts
+- الأيقونات
+- المسافات
+- الحواف
+- الظلال
+- الإضاءة
+- التدرجات
+- Glassmorphism
+- Neon Blue
+- Cyan
+- Purple
+- Green
+- Dark Navy
+- شكل الأزرار
+- شكل البطاقات
+- الترتيب العام
+
+الصورة المرجعية تحتوي على:
+
+Sidebar على اليسار
+
+Header علوي
+
+Dashboard رئيسي
+
+بطاقات إحصائيات
+
+رسوم بيانية
+
+مؤشر احتمالية الاختناق
+
+توقعات زمنية
+
+التوصيات
+
+الملاحظات
+
+أفضل الأوقات
+
+Footer / Status Bar
+
+أريد تنفيذ التصميم بنفس الروح البصرية وبأعلى دقة ممكنة.
+
+لا تغير التصميم إلى Bootstrap Dashboard تقليدي.
+
+لا تستخدم تصميم Admin Panel عادي.
+
+لا تستخدم صفحات بيضاء بسيطة.
+
+أريد تطبيقًا بصريًا فاخرًا جدًا.
+
+---
+
+# 8. الهوية البصرية
+
+الهوية:
+
+Dark Premium Technology
+
+مع:
+
+- Deep Navy
+- Royal Blue
+- Electric Blue
+- Cyan
+- Purple
+- Neon Green
+- Red للتنبيهات
+- Glass Effects
+- Glow Effects
+- Soft Shadows
+- 3D Icons
+- Network Technology Visuals
+
+الخلفية الأساسية قريبة من:
+
+#03143A
+
+مع تدرجات زرقاء داكنة.
+
+استخدم تأثيرات إضاءة ناعمة حول العناصر المهمة.
+
+لا تجعل الإضاءة مبالغًا فيها لدرجة تؤثر على القراءة.
+
+---
+
+# 9. الشاشة الرئيسية Dashboard
+
+يجب أن تكون الشاشة الرئيسية مشابهة للصورة المرجعية.
+
+في الأعلى:
+
+عنوان:
+
+**نظام مراقبة جودة الشبكة والإنترنت والتنبؤ بالاختناق**
+
+وفي الأعلى أيضًا:
+
+- التاريخ
+- الوقت
+- المستخدم الحالي
+- حالة النظام
+- حالة الاتصال بالخادم المحلي
+
+---
+
+# 10. بطاقات المؤشرات الرئيسية
+
+في أعلى Dashboard:
+
+## سرعة التحميل
+
+Download Speed
+
+مثال ديناميكي:
+
+24.8 Mbps
+
+مع:
+
+- اتجاه الأداء
+- نسبة التغير
+- Mini Chart
+
+---
+
+## سرعة الرفع
+
+Upload Speed
+
+---
+
+## Ping
+
+ms
+
+---
+
+## حالة الشبكة
+
+Network Health
+
+الحالات:
+
+Excellent
+
+Good
+
+Fair
+
+Poor
+
+Critical
+
+---
+
+# 11. الرسم الرئيسي
+
+رسم:
+
+**أداء الشبكة خلال 24 ساعة**
+
+يعرض:
+
+Download
+
+Upload
+
+Ping
+
+Latency
+
+Packet Loss
+
+ويجب أن يكون الرسم تفاعليًا.
+
+عند تمرير الماوس تظهر:
+
+التاريخ
+
+الوقت
+
+القيمة
+
+الوحدة
+
+---
+
+# 12. احتمالية الاختناق
+
+أنشئ بطاقة كبيرة:
+
+**احتمالية الاختناق القادم**
+
+مثال:
+
+22%
+
+لكن النسبة يجب أن تحسب فعليًا.
+
+مع مستويات:
+
+Low
+
+Medium
+
+High
+
+Critical
+
+واستخدم Gauge / Donut Chart.
+
+---
+
+# 13. التنبؤ الزمني
+
+أنشئ:
+
+**التوقعات الزمنية**
+
+يعرض:
+
+Actual
+
+Forecast
+
+Confidence Interval
+
+ويحدد:
+
+Peak Period
+
+Low Period
+
+Expected Congestion
+
+---
+
+# 14. أهم الملاحظات
+
+أنشئ بطاقة:
+
+**أهم الملاحظات**
+
+وتُولد تلقائيًا من البيانات.
+
+مثال:
+
+- الشبكة مستقرة بشكل عام
+- ارتفاع طفيف في Ping
+- وجود ارتفاع في الاستخدام وقت الذروة
+- وجود Packet Loss في فترة معينة
+
+لكن هذه الملاحظات يجب أن تأتي من التحليل الحقيقي.
+
+---
+
+# 15. أفضل الأوقات
+
+أنشئ:
+
+**أفضل الأوقات للمهام الحساسة**
+
+مثلاً:
+
+8:00 AM – 11:00 AM
+
+مع سبب:
+
+أقل احتمالية للاختناق
+
+أو:
+
+أقل Ping
+
+أو:
+
+أعلى Download Speed
+
+ويجب أن يتم تحديد هذه الفترة من البيانات الحقيقية.
+
+---
+
+# 16. التوصيات
+
+أنشئ:
+
+**التوصيات الذكية**
+
+ويجب أن تعتمد على النتائج.
+
+مثلاً:
+
+- مراقبة فترة الذروة
+- زيادة السعة في وقت معين
+- إعادة توزيع الاستخدام
+- تحسين QoS
+- فحص جهاز أو Interface
+- التحقق من Packet Loss
+- تعديل Bandwidth Policy
+
+---
+
+# 17. نظام التنقل
+
+هذه نقطة مهمة جدًا.
+
+لا تجعل التطبيق مجرد صفحات Sidebar.
+
+أريد:
+
+**Hierarchical Parent–Child Window Navigation**
+
+أي:
+
+نوافذ مترابطة أب–ابن.
+
+مثال:
+
+Dashboard
+↓
+جمع البيانات
+↓
+عرض البيانات
+↓
+تصحيح البيانات
+↓
+تحليل البيانات
+
+كل مستوى يعرف الصفحة التي فتحته.
+
+---
+
+# 18. مثال حقيقي
+
+عندما يضغط المستخدم:
+
+**جمع البيانات**
+
+يفتح:
+
+نافذة مستقلة كاملة الشاشة:
+
+**صفحة جمع البيانات**
+
+داخلها يوجد زر:
+
+**عرض البيانات**
+
+عند الضغط عليه لا يتم تغيير محتوى الصفحة فقط.
+
+بل يفتح:
+
+**نافذة مستقلة جديدة**
+
+اسمها:
+
+**عارض البيانات**
+
+ثم داخل عارض البيانات يوجد:
+
+**تصحيح البيانات**
+
+عند الضغط عليه يفتح:
+
+**نافذة مستقلة جديدة**
+
+اسمها:
+
+**تصحيح البيانات**
+
+ويصبح المسار:
+
+Dashboard
+↓
+Data Collection
+↓
+Data Viewer
+↓
+Data Correction
+
+وعند الرجوع:
+
+Data Correction
+↑
+Data Viewer
+↑
+Data Collection
+↑
+Dashboard
+
+يجب الحفاظ على حالة الصفحات.
+
+---
+
+# 19. Navigation Stack
+
+أنشئ نظام:
+
+**Navigation Stack**
+
+يحتفظ بالمسار الحالي.
+
+مثال:
+
+Dashboard
+→ Data Collection
+→ Data Viewer
+→ Data Correction
+
+ويظهر Breadcrumb:
+
+لوحة التحكم / جمع البيانات / عرض البيانات / تصحيح البيانات
+
+---
+
+# 20. منع تكرار النوافذ
+
+إذا كانت:
+
+Data Viewer
+
+مفتوحة بالفعل، لا تفتح نسخة ثانية منها.
+
+قم بإعادة التركيز على النافذة الموجودة.
+
+ونفس الشيء لجميع النوافذ.
+
+---
+
+# 21. الحفاظ على الحالة
+
+إذا فتح المستخدم:
+
+Data Collection
+
+ثم:
+
+Data Viewer
+
+ثم:
+
+Data Correction
+
+ثم عاد إلى Data Viewer
+
+يجب ألا يتم فقدان:
+
+- البحث
+- الفلاتر
+- الصف المحدد
+- التاريخ
+- البيانات
+- إعدادات العرض
+- حالة الجدول
+
+---
+
+# 22. الصفحات الرئيسية
+
+أنشئ الصفحات الرئيسية التالية:
+
+1. لوحة التحكم
+2. مراقبة الشبكة المباشرة
+3. جمع البيانات
+4. تنظيف وتجهيز البيانات
+5. التحليل الاستكشافي
+6. اكتشاف الشذوذ
+7. التنبؤ بالاختناق
+8. الرسوم والتصورات
+9. النتائج والتوصيات
+10. التقرير النهائي
+11. العرض التقديمي
+12. إدارة الشبكات
+13. الأجهزة والعملاء
+14. التنبيهات والحوادث
+15. التقارير التشغيلية
+16. الإعدادات
+17. حول المشروع
+
+كل صفحة رئيسية تكون Window مستقلة.
+
+---
+
+# 23. صفحة مراقبة الشبكة المباشرة
+
+Live Network Monitoring
+
+يجب أن تحتوي على:
+
+- Download Speed
+- Upload Speed
+- Ping
+- Latency
+- Jitter
+- Packet Loss
+- DNS Response
+- Connection Stability
+- Network Status
+
+مع تحديث مباشر.
+
+أزرار:
+
+بدء المراقبة
+
+إيقاف المراقبة
+
+قياس الآن
+
+حفظ القياس
+
+---
+
+# 24. جمع البيانات
+
+صفحة:
+
+**Data Collection**
+
+تحتوي على:
+
+- بدء الجمع
+- إيقاف الجمع
+- قياس الآن
+- استيراد CSV
+- استيراد Excel
+- توليد بيانات تجريبية
+- تحديد Interval
+- تحديد مدة الجمع
+- اختيار مصدر البيانات
+- حفظ البيانات
+
+Intervals:
+
+1 second
+
+5 seconds
+
+10 seconds
+
+30 seconds
+
+1 minute
+
+5 minutes
+
+15 minutes
+
+30 minutes
+
+1 hour
+
+---
+
+# 25. عرض البيانات
+
+صفحة Child Window:
+
+**Data Viewer**
+
+جدول احترافي يحتوي:
+
+Timestamp
+
+Download
+
+Upload
+
+Ping
+
+Latency
+
+Jitter
+
+Packet Loss
+
+DNS
+
+Status
+
+Source
+
+Anomaly
+
+Congestion Probability
+
+Forecast
+
+مع:
+
+Search
+
+Filter
+
+Sort
+
+Date Range
+
+Export
+
+---
+
+# 26. تصحيح البيانات
+
+Child Window:
+
+**Data Correction**
+
+يكتشف:
+
+- Missing Values
+- Duplicate Rows
+- Invalid Values
+- Outliers
+- Wrong Data Types
+- Impossible Values
+- Corrupted Records
+
+ويعرض:
+
+عدد الصفوف
+
+القيم المفقودة
+
+التكرارات
+
+القيم الشاذة
+
+الأخطاء
+
+ثم يسمح:
+
+Auto Clean
+
+Manual Correction
+
+Remove Duplicates
+
+Fill Missing Values
+
+Normalize
+
+Validate
+
+Save Clean Dataset
+
+---
+
+# 27. التحليل الاستكشافي EDA
+
+يجب أن ينفذ تحليلًا حقيقيًا.
+
+يشمل:
+
+Mean
+
+Median
+
+Minimum
+
+Maximum
+
+Standard Deviation
+
+Variance
+
+Percentiles
+
+Correlation
+
+Distribution
+
+Time-Based Analysis
+
+Peak Analysis
+
+Trend Analysis
+
+---
+
+# 28. اكتشاف الشذوذ
+
+استخدم Machine Learning فعلي.
+
+ابدأ بـ:
+
+**Isolation Forest**
+
+ويمكن إضافة:
+
+Local Outlier Factor
+
+One-Class SVM
+
+بحسب حجم البيانات.
+
+يعرض:
+
+عدد القيم الطبيعية
+
+عدد القيم الشاذة
+
+Anomaly Score
+
+وقت حدوث الشذوذ
+
+نوع الشذوذ
+
+سبب محتمل
+
+---
+
+# 29. التنبؤ بالاختناق
+
+هذه أهم خاصية في المشروع.
+
+أنشئ:
+
+**Congestion Forecasting Engine**
+
+يعتمد على بيانات زمنية حقيقية.
+
+المتغيرات:
+
+Download
+
+Upload
+
+Ping
+
+Latency
+
+Jitter
+
+Packet Loss
+
+Utilization
+
+Historical Congestion
+
+Time of Day
+
+Day of Week
+
+Network Load
+
+---
+
+# 30. نماذج التنبؤ
+
+صمم النظام بحيث يمكن تجربة أكثر من نموذج.
+
+مثل:
+
+Baseline
+
+Moving Average
+
+Exponential Smoothing
+
+Random Forest
+
+Gradient Boosting
+
+أو نموذج Time Series مناسب.
+
+يمكن استخدام:
+
+statsmodels
+
+scikit-learn
+
+بحسب نوع البيانات.
+
+---
+
+# 31. تقييم النموذج
+
+هذه نقطة أكاديمية مهمة جدًا.
+
+لا يكفي عرض Prediction.
+
+يجب حساب:
+
+MAE
+
+RMSE
+
+MAPE
+
+R²
+
+وعرض النتائج.
+
+مع مقارنة:
+
+Actual vs Forecast
+
+---
+
+# 32. تحديد الاختناق
+
+ضع خوارزمية واضحة لتحديد:
+
+Normal
+
+Warning
+
+Congestion
+
+Severe Congestion
+
+Critical
+
+ويجب أن تكون الحدود قابلة للتعديل من Settings.
+
+---
+
+# 33. إدارة الشبكات
+
+أضف ميزة عملية لأصحاب الشبكات:
+
+**Network Management**
+
+يمكن للمستخدم إنشاء أكثر من:
+
+Network
+
+Site
+
+Branch
+
+Location
+
+مثلاً:
+
+شبكة الفرع الرئيسي
+
+شبكة الفرع الثاني
+
+شبكة المدرسة
+
+شبكة الفندق
+
+شبكة الشركة
+
+---
+
+# 34. الأجهزة
+
+صفحة:
+
+**Devices**
+
+تحتوي:
+
+Router
+
+Switch
+
+Access Point
+
+Server
+
+Client
+
+Gateway
+
+مع:
+
+IP
+
+MAC
+
+Hostname
+
+Interface
+
+Status
+
+Last Seen
+
+Latency
+
+Packet Loss
+
+Traffic
+
+---
+
+# 35. العملاء
+
+أضف:
+
+**Clients**
+
+ويستطيع صاحب الشبكة معرفة:
+
+- العميل
+- IP
+- MAC
+- الجهاز
+- الاستخدام
+- Download
+- Upload
+- Ping
+- الاتصال الحالي
+- استهلاك البيانات
+
+---
+
+# 36. مراقبة الأجهزة
+
+إذا أمكن محليًا، دعم:
+
+ICMP Ping
+
+DNS checks
+
+TCP checks
+
+HTTP checks
+
+Network interface statistics
+
+وأي مصادر قياس متاحة للنظام.
+
+لا تدّعي مراقبة معلومات غير متاحة فعليًا.
+
+---
+
+# 37. نظام التنبيهات
+
+أنشئ:
+
+**Smart Alerts**
+
+مثل:
+
+High Ping
+
+Packet Loss
+
+Low Download
+
+High Upload
+
+Congestion Risk
+
+Device Offline
+
+Network Down
+
+Abnormal Traffic
+
+Repeated Failure
+
+---
+
+# 38. نظام الحوادث
+
+أنشئ:
+
+**Incident Management**
+
+كل حادثة تحتوي:
+
+Incident ID
+
+Time
+
+Device
+
+Network
+
+Severity
+
+Cause
+
+Status
+
+Resolution
+
+Notes
+
+---
+
+# 39. التقارير
+
+أنشئ:
+
+**Reports**
+
+التقارير اليومية
+
+الأسبوعية
+
+الشهرية
+
+وتحتوي:
+
+Network Health
+
+Average Speed
+
+Average Ping
+
+Packet Loss
+
+Peak Hours
+
+Congestion Events
+
+Anomalies
+
+Downtime
+
+Recommendations
+
+---
+
+# 40. التقرير الأكاديمي النهائي
+
+أنشئ نظامًا يولد تقرير المشروع تلقائيًا.
+
+يشمل:
+
+1. مقدمة
+2. مشكلة المشروع
+3. أهداف المشروع
+4. أهمية المشروع
+5. منهجية العمل
+6. جمع البيانات
+7. تنظيف البيانات
+8. التحليل الاستكشافي
+9. اكتشاف الشذوذ
+10. التنبؤ
+11. تقييم النموذج
+12. النتائج
+13. التوصيات
+14. القيود
+15. الأعمال المستقبلية
+16. الخلاصة
+
+مع إمكانية:
+
+Export PDF
+
+Export Excel
+
+Export CSV
+
+---
+
+# 41. العرض التقديمي
+
+أنشئ:
+
+**Presentation Mode**
+
+لعرض المشروع أمام الدكتور.
+
+يحتوي على:
+
+- فكرة المشروع
+- المشكلة
+- الحل
+- Architecture
+- Data Collection
+- EDA
+- Machine Learning
+- Forecasting
+- Results
+- Recommendations
+- Conclusion
+
+مع وضع Presentation Mode احترافي.
+
+---
+
+# 42. لماذا المشروع مهم؟
+
+يجب أن يكون النظام قادرًا على الإجابة عن أسئلة حقيقية:
+
+متى تكون الشبكة أفضل؟
+
+متى يحدث الاختناق؟
+
+ما سبب انخفاض السرعة؟
+
+هل المشكلة من Ping؟
+
+هل هناك Packet Loss؟
+
+هل يوجد جهاز يسبب المشكلة؟
+
+ما أكثر أوقات الضغط؟
+
+هل سيحدث اختناق خلال الساعات القادمة؟
+
+ما مستوى الخطورة؟
+
+ما الإجراء المقترح؟
+
+---
+
+# 43. الذكاء الاصطناعي والتوصيات
+
+أنشئ:
+
+**Smart Recommendation Engine**
+
+لكن لا تجعل الذكاء الاصطناعي يخترع نتائج.
+
+التوصيات يجب أن تعتمد على البيانات.
+
+مثال:
+
+إذا كان Ping مرتفعًا باستمرار:
+
+"يوجد ارتفاع مستمر في زمن الاستجابة، يوصى بفحص المسار الشبكي والـ Gateway."
+
+إذا كان Download ينخفض وقت الذروة:
+
+"تشير البيانات إلى انخفاض سرعة التحميل خلال فترة الذروة، يوصى بمراجعة سعة الاتصال أو سياسات QoS."
+
+---
+
+# 44. مؤشرات جودة الشبكة
+
+أنشئ:
+
+**Network Health Score**
+
+من 0 إلى 100.
+
+ويحسب من عدة عوامل:
+
+Speed
+
+Latency
+
+Ping
+
+Jitter
+
+Packet Loss
+
+Stability
+
+Congestion
+
+ويعرض:
+
+Excellent
+
+Good
+
+Fair
+
+Poor
+
+Critical
+
+---
+
+# 45. SLA Monitoring
+
+أضف ميزة احترافية لأصحاب الشبكات:
+
+**SLA Monitoring**
+
+يمكن تحديد:
+
+Minimum Download
+
+Minimum Upload
+
+Maximum Ping
+
+Maximum Packet Loss
+
+Minimum Uptime
+
+ثم يعرض:
+
+SLA Compliance %
+
+SLA Violations
+
+Downtime
+
+Performance Summary
+
+---
+
+# 46. مقارنة الفترات
+
+أضف:
+
+**Period Comparison**
+
+مثلاً:
+
+Today vs Yesterday
+
+This Week vs Last Week
+
+This Month vs Last Month
+
+ويظهر:
+
+Speed Change
+
+Ping Change
+
+Congestion Change
+
+Availability Change
+
+---
+
+# 47. مقارنة الشبكات
+
+إذا كان المستخدم لديه أكثر من شبكة:
+
+Network A
+
+Network B
+
+Network C
+
+يمكن المقارنة بينهم.
+
+---
+
+# 48. Heatmap
+
+أنشئ:
+
+**Congestion Heatmap**
+
+يعرض:
+
+Day
+
+Hour
+
+Congestion Probability
+
+بحيث يستطيع المستخدم معرفة أكثر أوقات الاختناق بسهولة.
+
+---
+
+# 49. Calendar Analysis
+
+أضف:
+
+Calendar View
+
+يظهر أيام وجود:
+
+High Congestion
+
+Anomalies
+
+Network Down
+
+Performance Degradation
+
+---
+
+# 50. الوضع المباشر
+
+Dashboard يجب أن يحتوي على:
+
+LIVE
+
+عند تشغيل المراقبة.
+
+ويظهر:
+
+● LIVE MONITORING
+
+مع تحديث المؤشرات.
+
+---
+
+# 51. العمل بدون إنترنت
+
+التطبيق يجب أن يعمل محليًا.
+
+إذا انقطع الإنترنت:
+
+لا يتوقف التطبيق.
+
+يستطيع المستخدم:
+
+- مشاهدة البيانات السابقة
+- تحليل البيانات
+- تشغيل النماذج
+- إنشاء التقارير
+- تصدير النتائج
+- تعديل الإعدادات
+
+أما القياسات التي تحتاج Internet فتظهر حالتها:
+
+Measurement unavailable
+
+بدلاً من إظهار نتيجة وهمية.
+
+---
+
+# 52. قاعدة مهمة جدًا
+
+لا تستخدم:
+
+Mock Dashboard
+
+Static Numbers
+
+Fake AI
+
+Fake Prediction
+
+Fake Network Status
+
+Fake Charts
+
+كحل نهائي.
+
+إذا لم توجد بيانات:
+
+اعرض:
+
+No data available
+
+أو:
+
+Waiting for measurement
+
+أو:
+
+Start data collection
+
+---
+
+# 53. الأمان
+
+أضف:
+
+Login
+
+Users
+
+Roles
+
+Permissions
+
+Roles:
+
+Admin
+
+Network Administrator
+
+Analyst
+
+Viewer
+
+ويكون Admin قادرًا على:
+
+- إدارة المستخدمين
+- الإعدادات
+- النسخ الاحتياطي
+- الاستعادة
+- إدارة الشبكات
+
+---
+
+# 54. النسخ الاحتياطي
+
+أضف:
+
+Backup Database
+
+Restore Database
+
+Export Data
+
+Import Data
+
+---
+
+# 55. السجل
+
+أنشئ:
+
+Audit Log
+
+يسجل:
+
+User
+
+Action
+
+Date
+
+Time
+
+Target
+
+Result
+
+---
+
+# 56. الإعدادات
+
+صفحة مستقلة تحتوي:
+
+General
+
+Monitoring
+
+Thresholds
+
+Forecasting
+
+Machine Learning
+
+Alerts
+
+Database
+
+Backup
+
+Appearance
+
+Users
+
+Permissions
+
+---
+
+# 57. تصميم النوافذ
+
+كل نافذة يجب أن تكون:
+
+Full Screen
+
+Responsive
+
+Professional
+
+Fixed Header
+
+Fixed Navigation
+
+Scrollable Content
+
+مع زر:
+
+رجوع
+
+إغلاق
+
+تصغير
+
+تكبير
+
+ويجب ألا تظهر صفحة بيضاء أو فارغة عند إغلاق نافذة.
+
+---
+
+# 58. Sidebar
+
+اجعل Sidebar مشابهًا للصورة المرجعية.
+
+العناصر:
+
+لوحة التحكم
+
+مراقبة الشبكة المباشرة
+
+جمع البيانات
+
+تنظيف وتجهيز البيانات
+
+التحليل الاستكشافي
+
+اكتشاف الشذوذ
+
+التنبؤ بالاختناق
+
+الرسوم والتصورات
+
+النتائج والتوصيات
+
+التقرير النهائي
+
+العرض التقديمي
+
+إدارة الشبكات
+
+الأجهزة والعملاء
+
+التنبيهات والحوادث
+
+الإعدادات
+
+حول المشروع
+
+---
+
+# 59. Child Pages
+
+لا تضع كل شيء في Sidebar.
+
+بعض الصفحات تكون Child Pages.
+
+مثلاً:
+
+جمع البيانات
+→ عرض البيانات
+→ تصحيح البيانات
+
+التحليل الاستكشافي
+→ الإحصائيات
+→ الارتباطات
+→ تحليل الزمن
+
+اكتشاف الشذوذ
+→ نتائج الشذوذ
+→ تفاصيل الشذوذ
+
+التنبؤ
+→ إعداد النموذج
+→ نتائج التنبؤ
+→ تقييم النموذج
+
+التقارير
+→ التقرير اليومي
+→ التقرير الأسبوعي
+→ التقرير الشهري
+
+---
+
+# 60. شكل التنقل
+
+استخدم:
+
+Parent–Child Window Architecture
+
+مع:
+
+Window Manager
+
+Navigation Stack
+
+Breadcrumbs
+
+State Management
+
+Window Registry
+
+بحيث يعرف التطبيق:
+
+ما النافذة الأب؟
+
+ما النافذة الابن؟
+
+ما النوافذ المفتوحة؟
+
+وما النافذة التي يجب الرجوع إليها؟
+
+---
+
+# 61. إدارة الحالة
+
+استخدم:
+
+Zustand
+
+أو نظام State Management مناسب.
+
+احفظ:
+
+Current User
+
+Current Network
+
+Current Dataset
+
+Current Filters
+
+Current Page
+
+Open Windows
+
+Selected Records
+
+Analysis State
+
+Forecast State
+
+---
+
+# 62. بنية المشروع
+
+أنشئ المشروع بطريقة احترافية.
+
+مثلاً:
+
+/desktop
+/frontend
+/backend
+/ml
+/data
+/database
+/reports
+/tests
+/scripts
+/assets
+/docs
+
+ولا تضع كل الأكواد في ملف واحد.
+
+---
+
+# 63. Backend Structure
+
+قسم Python إلى:
+
+api
+
+services
+
+database
+
+models
+
+schemas
+
+analytics
+
+ml
+
+forecasting
+
+monitoring
+
+network
+
+reports
+
+alerts
+
+utils
+
+---
+
+# 64. Frontend Structure
+
+قسم React إلى:
+
+components
+
+pages
+
+windows
+
+layouts
+
+charts
+
+dashboard
+
+navigation
+
+services
+
+store
+
+hooks
+
+utils
+
+types
+
+assets
+
+---
+
+# 65. API
+
+أنشئ API واضحًا مثل:
+
+/api/dashboard
+
+/api/monitoring
+
+/api/measurements
+
+/api/datasets
+
+/api/cleaning
+
+/api/eda
+
+/api/anomalies
+
+/api/forecast
+
+/api/networks
+
+/api/devices
+
+/api/clients
+
+/api/alerts
+
+/api/incidents
+
+/api/reports
+
+/api/settings
+
+---
+
+# 66. الاختبارات
+
+لا تعتبر المشروع مكتملًا بمجرد أن تظهر الواجهة.
+
+اختبر:
+
+Frontend
+
+Backend
+
+Database
+
+API
+
+Data Collection
+
+Cleaning
+
+EDA
+
+ML
+
+Forecasting
+
+Reports
+
+Navigation
+
+Window Management
+
+---
+
+# 67. معالجة الأخطاء
+
+كل خطأ يجب أن يظهر برسالة واضحة للمستخدم.
+
+مثلاً:
+
+"تعذر الاتصال بالخادم المحلي."
+
+"لا توجد بيانات كافية للتنبؤ."
+
+"لا يمكن إنشاء النموذج قبل تنظيف البيانات."
+
+"البيانات غير صالحة."
+
+لا تظهر:
+
+React Error
+
+Python Traceback
+
+Stack Trace
+
+للمستخدم العادي.
+
+لكن احفظ التفاصيل في Log.
+
+---
+
+# 68. الأداء
+
+يجب ألا تتجمد الواجهة أثناء:
+
+- تحليل البيانات
+- التدريب
+- التنبؤ
+- استيراد ملف كبير
+- توليد التقرير
+
+استخدم Background Tasks / Workers عند الحاجة.
+
+---
+
+# 69. البيانات الكبيرة
+
+صمم النظام بحيث يستطيع التعامل مع عدد كبير من القياسات.
+
+لا تجعل كل البيانات تحمل إلى الواجهة مرة واحدة.
+
+استخدم:
+
+Pagination
+
+Filtering
+
+Aggregation
+
+Caching
+
+Lazy Loading
+
+---
+
+# 70. الاستيراد
+
+دعم:
+
+CSV
+
+XLSX
+
+مع التحقق من الأعمدة.
+
+إذا كان الملف يحتوي:
+
+timestamp
+
+download_speed
+
+upload_speed
+
+ping
+
+latency
+
+packet_loss
+
+يتم التعرف عليه تلقائيًا قدر الإمكان.
+
+---
+
+# 71. تصدير
+
+دعم:
+
+CSV
+
+Excel
+
+PDF
+
+JSON
+
+---
+
+# 72. الوحدات
+
+اعرض الوحدات بشكل صحيح:
+
+Mbps
+
+Kbps
+
+ms
+
+%
+
+GB
+
+MB
+
+Seconds
+
+---
+
+# 73. الوقت والتاريخ
+
+استخدم Timestamp حقيقي.
+
+لا تعتمد على الوقت المكتوب يدويًا.
+
+اعرض:
+
+Date
+
+Time
+
+Timezone
+
+---
+
+# 74. النظام يجب أن يفرق بين
+
+Measurement
+
+Analysis
+
+Prediction
+
+Recommendation
+
+ولا تخلط بينها.
+
+مثلاً:
+
+Measurement:
+42 ms
+
+Analysis:
+Ping increased by 15%
+
+Prediction:
+Congestion probability 68%
+
+Recommendation:
+Inspect peak-hour utilization
+
+---
+
+# 75. الوضع الأكاديمي
+
+يجب أن يكون واضحًا للدكتور أن المشروع يحتوي على:
+
+Data Collection
+
+Data Preprocessing
+
+Exploratory Data Analysis
+
+Statistical Analysis
+
+Machine Learning
+
+Anomaly Detection
+
+Time Series Forecasting
+
+Model Evaluation
+
+Visualization
+
+Decision Support
+
+---
+
+# 76. عرض النتائج
+
+لا تعرض Prediction فقط.
+
+اعرض:
+
+Actual
+
+Predicted
+
+Error
+
+Confidence
+
+Model Metrics
+
+---
+
+# 77. مقارنة النماذج
+
+إذا استخدمت أكثر من نموذج، أنشئ:
+
+Model Comparison
+
+مثلاً:
+
+Model
+
+MAE
+
+RMSE
+
+MAPE
+
+R²
+
+Training Time
+
+ثم اختر النموذج الأفضل بناءً على النتائج الفعلية.
+
+---
+
+# 78. النظام يجب أن يكون قابلًا للتوسع
+
+صمم Architecture بحيث يمكن مستقبلًا إضافة:
+
+SNMP
+
+NetFlow
+
+sFlow
+
+Syslog
+
+Router APIs
+
+ISP APIs
+
+Prometheus
+
+Grafana integration
+
+لكن لا تضف تكاملات وهمية.
+
+ضع Architecture جاهزة لإضافتها مستقبلًا.
+
+---
+
+# 79. خصائص إضافية تجعل المنتج عمليًا
+
+أضف:
+
+Multi-Network Support
+
+Multi-Site Support
+
+SLA Monitoring
+
+Smart Alerts
+
+Incident Management
+
+Device Monitoring
+
+Client Monitoring
+
+Performance Score
+
+Congestion Heatmap
+
+Peak Hour Detection
+
+Period Comparison
+
+Network Comparison
+
+Automatic Reports
+
+Scheduled Reports
+
+Automatic Backup
+
+Audit Log
+
+---
+
+# 80. التصميم لا يتغير
+
+مهم جدًا:
+
+لا تجعل كل صفحة بتصميم مختلف.
+
+يجب أن تستخدم كل الصفحات:
+
+نفس:
+
+Sidebar
+
+Header
+
+Colors
+
+Cards
+
+Buttons
+
+Typography
+
+Icons
+
+Spacing
+
+Glow
+
+Borders
+
+Charts
+
+Window Structure
+
+بحيث يشعر المستخدم أنه داخل نظام واحد متكامل.
+
+---
+
+# 81. صفحة تسجيل الدخول
+
+قبل الدخول:
+
+Login Window
+
+بتصميم فاخر مطابق للهوية البصرية.
+
+تحتوي:
+
+Logo
+
+Smart Network
+
+Email / Username
+
+Password
+
+Remember Me
+
+Login
+
+Forgot Password
+
+لكن التطبيق محلي، لذلك صمم Authentication بما يناسب البيئة المحلية.
+
+---
+
+# 82. الشاشة الافتتاحية
+
+عند تشغيل التطبيق:
+
+Splash Screen
+
+باسم:
+
+Smart Network Quality Monitor
+
+وتحتها:
+
+Monitoring • Analytics • AI • Forecasting
+
+ثم تحميل:
+
+Database
+
+Backend
+
+Network Engine
+
+ML Engine
+
+ثم Dashboard.
+
+---
+
+# 83. Status Bar
+
+في أسفل البرنامج:
+
+Local Server
+
+Database
+
+Monitoring
+
+Internet
+
+Last Measurement
+
+Current Time
+
+---
+
+# 84. لا تستخدم تصميمًا مبالغًا فيه على حساب الوظيفة
+
+الفخامة مطلوبة، لكن:
+
+UX أهم.
+
+البيانات أهم.
+
+صحة الحسابات أهم.
+
+سهولة الاستخدام أهم.
+
+وضوح النتائج أهم.
+
+---
+
+# 85. التصميم المرجعي
+
+الصورة المرفقة هي المرجع الأساسي.
+
+أريد أن تكون Dashboard النهائية قريبة جدًا منها من حيث:
+
+Composition
+
+Color System
+
+Card Layout
+
+Sidebar
+
+Header
+
+Charts
+
+Glow
+
+Icons
+
+Spacing
+
+Visual Hierarchy
+
+لكن لا تنسخ أي شعار أو أصل تجاري غير مملوك.
+
+استخدم هوية:
+
+Smart Network
+
+---
+
+# 86. التنفيذ خطوة بخطوة
+
+لا تبنِ المشروع كله دفعة واحدة.
+
+نفذ على مراحل.
+
+## المرحلة 1
+
+إنشاء Architecture.
+
+## المرحلة 2
+
+إنشاء Electron.
+
+## المرحلة 3
+
+إنشاء React + TypeScript.
+
+## المرحلة 4
+
+إنشاء FastAPI.
+
+## المرحلة 5
+
+ربط Frontend مع Backend.
+
+## المرحلة 6
+
+إنشاء SQLite.
+
+## المرحلة 7
+
+إنشاء Dashboard بنفس التصميم المرجعي.
+
+## المرحلة 8
+
+إنشاء Window Manager.
+
+## المرحلة 9
+
+إنشاء Parent–Child Navigation.
+
+## المرحلة 10
+
+إنشاء Data Collection.
+
+## المرحلة 11
+
+إنشاء Data Viewer.
+
+## المرحلة 12
+
+إنشاء Data Correction.
+
+## المرحلة 13
+
+إنشاء EDA.
+
+## المرحلة 14
+
+إنشاء Anomaly Detection.
+
+## المرحلة 15
+
+إنشاء Forecasting.
+
+## المرحلة 16
+
+إنشاء Network Management.
+
+## المرحلة 17
+
+إنشاء Alerts & Incidents.
+
+## المرحلة 18
+
+إنشاء Reports.
+
+## المرحلة 19
+
+إنشاء Presentation Mode.
+
+## المرحلة 20
+
+إنشاء Settings.
+
+## المرحلة 21
+
+Testing.
+
+## المرحلة 22
+
+Optimization.
+
+## المرحلة 23
+
+Packaging.
+
+---
+
+# 87. بعد كل مرحلة
+
+بعد تنفيذ كل مرحلة:
+
+1. شغل المشروع.
+2. اختبر الوظيفة.
+3. أصلح الأخطاء.
+4. تأكد من عدم كسر الوظائف السابقة.
+5. لا تنتقل للمرحلة التالية إذا كانت المرحلة الحالية فيها أخطاء أساسية.
+
+---
+
+# 88. ممنوع إعادة بناء المشروع بلا سبب
+
+إذا حدث خطأ:
+
+لا تحذف المشروع.
+
+لا تعيد بناء المشروع من الصفر.
+
+حدد:
+
+File
+
+Component
+
+Function
+
+API
+
+Database Table
+
+المسبب للمشكلة وأصلحه.
+
+---
+
+# 89. النتيجة النهائية المطلوبة
+
+أريد في النهاية تطبيق Desktop احترافي جدًا يشبه البرامج التجارية العالمية في الجودة والتنظيم.
+
+يجب أن يشعر المستخدم أنه يستخدم:
+
+**Professional Network Operations & Analytics Platform**
+
+وليس مشروعًا جامعيًا بسيطًا.
+
+لكن في نفس الوقت يجب أن يكون واضحًا للدكتور أن المشروع يحقق الجانب الأكاديمي:
+
+Data Science
+
+Machine Learning
+
+Data Analysis
+
+Forecasting
+
+Statistics
+
+Visualization
+
+Prediction
+
+Decision Support
+
+---
+
+# 90. الاسم النهائي
+
+الاسم الإنجليزي:
+
+**Smart Network Quality Monitor & Congestion Predictor**
+
+الاسم العربي:
+
+**نظام مراقبة جودة الشبكة والإنترنت والتنبؤ بالاختناق**
+
+الاختصار:
+
+**SNQ-MCP**
+
+---
+
+# 91. أهم شرط أخير
+
+لا تبدأ بإضافة عشرات المزايا بدون تنظيم.
+
+ابنِ:
+
+Architecture → UI → Navigation → Database → Data Collection → Cleaning → Analysis → ML → Forecasting → Results → Reports → Professional Features
+
+وكل مرحلة يجب أن تكون قابلة للتشغيل والاختبار.
+
+---
+
+# 92. الهدف النهائي
+
+الهدف النهائي هو إنتاج تطبيق يجمع في منصة واحدة:
+
+**Network Monitoring**
++
+**Data Collection**
++
+**Data Cleaning**
++
+**Data Analysis**
++
+**Machine Learning**
++
+**Anomaly Detection**
++
+**Congestion Prediction**
++
+**Forecasting**
++
+**Network Management**
++
+**Device Monitoring**
++
+**Client Monitoring**
++
+**Alerts**
++
+**Incident Management**
++
+**SLA Monitoring**
++
+**Reports**
++
+**Recommendations**
++
+**Presentation Mode**
+
+مع:
+
+**Premium Desktop UI**
+
+و:
+
+**Hierarchical Parent–Child Window Architecture**
+
+و:
+
+**Real Data + Real Analysis + Real Prediction**
+
+ويجب أن يكون التصميم النهائي مستوحى بشكل مباشر من الصورة المرجعية المرفقة، مع الحفاظ على نفس الهوية البصرية والتخطيط العام، وليس إنشاء Dashboard مختلف.
+
+ابدأ بالتنفيذ من المرحلة الأولى فقط، وبعد نجاحها انتقل للمرحلة التالية.
+لا تعتبر المشروع مكتملًا إلا بعد اختبار جميع الوظائف وربطها فعليًا.

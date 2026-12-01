@@ -1,0 +1,6 @@
+{
+  "name": "Smart Network Quality Monitor & Congestion Predictor",
+  "description": "نظام مراقبة جودة الشبكة والإنترنت والتنبؤ بالاختناق - منصة متكاملة لتحليل البيانات واكتشاف الشذوذ والتنبؤ بالاختناق",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

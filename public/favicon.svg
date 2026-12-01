@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="36" y1="24" x2="476" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071d4f"/>
+      <stop offset="52%" stop-color="#041134"/>
+      <stop offset="100%" stop-color="#02081b"/>
+    </linearGradient>
+    <radialGradient id="coreHalo" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="88" y1="88" x2="424" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="92" y1="362" x2="420" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Sapphire Midnight App Badge -->
+  <rect x="20" y="20" width="472" height="472" rx="110" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="10"/>
+  <circle cx="256" cy="240" r="205" fill="url(#coreHalo)"/>
+
+  <!-- Internet Globe Meridians & Orbit -->
+  <circle cx="256" cy="242" r="142" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="5"/>
+  <ellipse cx="256" cy="242" rx="72" ry="142" stroke="#38bdf8" stroke-opacity="0.42" stroke-width="4"/>
+  <line x1="114" y1="242" x2="398" y2="242" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="4"/>
+  <ellipse cx="256" cy="246" rx="194" ry="68" transform="rotate(-22 256 246)" stroke="#67e8f9" stroke-opacity="0.6" stroke-width="4" stroke-dasharray="14 10"/>
+
+  <!-- Network / Wi-Fi Signal Arcs -->
+  <path d="M168 176C192 152 223 139 256 139C289 139 320 152 344 176" stroke="#67e8f9" stroke-width="16" stroke-linecap="round"/>
+  <path d="M198 206C214 190 235 181 256 181C277 181 298 190 314 206" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="256" cy="232" r="14" fill="#a5f3fc"/>
+
+  <!-- AI Neural Nodes & Predictive Connections -->
+  <line x1="144" y1="154" x2="188" y2="296" stroke="#818cf8" stroke-width="4" stroke-opacity="0.7"/>
+  <line x1="368" y1="154" x2="324" y2="296" stroke="#34d399" stroke-width="4" stroke-opacity="0.7"/>
+  <circle cx="144" cy="154" r="11" fill="#c084fc" stroke="#f5d0fe" stroke-width="3"/>
+  <circle cx="368" cy="154" r="11" fill="#34d399" stroke="#a7f3d0" stroke-width="3"/>
+  <circle cx="398" cy="292" r="10" fill="#67e8f9"/>
+  <circle cx="114" cy="292" r="10" fill="#38bdf8"/>
+
+  <!-- Live Telemetry Monitoring & Forecast Waveform -->
+  <path d="M98 346H164L194 294L234 382L272 282L308 352L344 316L414 296" stroke="url(#waveGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="414" cy="296" r="11" fill="#fde047" stroke="#ffffff" stroke-width="3"/>
+</svg>
